@@ -1,0 +1,10 @@
+Dataset,Issue,Before,After,Action
+Orders,Duplicate order IDs,340249,336547,Kept first record per order ID; review duplicate conflicts
+Orders,UTC timestamps in raw data,102224,102224,Legacy POS timestamps converted to IST
+Orders,Test orders,336547,335647,Excluded records marked as test orders
+Orders,Delivered orders,335647,316981,Retained DELIVERED records only
+Customers,Duplicate customer IDs,42000,42000,Kept one customer record per ID
+Stores,Duplicate store IDs,28,28,Kept one store record per ID
+Riders,Duplicate rider IDs,240,240,Kept one rider record per ID
+Experiment,Duplicate customer assignments,42000,42000,Kept one assignment per customer
+Rider Costs,Duplicate hourly cost records,24,24,Kept one record per hour; review conflicting costs

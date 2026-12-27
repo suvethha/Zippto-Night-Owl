@@ -1,0 +1,29 @@
+Dataset,Column,Missing_Count,Missing_Percentage
+Orders,order_id,0,0.0
+Orders,customer_id,0,0.0
+Orders,store_id,0,0.0
+Orders,rider_id,0,0.0
+Orders,city,0,0.0
+Orders,created_at,0,0.0
+Orders,source_system,0,0.0
+Orders,status,0,0.0
+Orders,gmv,0,0.0
+Orders,discount,0,0.0
+Orders,delivery_fee,0,0.0
+Orders,promo_code,280899,82.56
+Orders,promised_minutes,0,0.0
+Orders,delivered_minutes,18921,5.56
+Orders,is_test,0,0.0
+Customers,customer_id,0,0.0
+Customers,city,0,0.0
+Customers,signup_date,0,0.0
+Stores,store_id,0,0.0
+Stores,city,0,0.0
+Stores,night_enabled,0,0.0
+Riders,rider_id,0,0.0
+Riders,city,0,0.0
+Experiment Assignment,customer_id,0,0.0
+Experiment Assignment,experiment_group,0,0.0
+Experiment Assignment,assigned_at,0,0.0
+Rider Cost by Hour,hour,0,0.0
+Rider Cost by Hour,rider_cost_per_order,0,0.0

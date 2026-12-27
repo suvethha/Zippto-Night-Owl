@@ -1,0 +1,9 @@
+Metric,Count
+Raw rows,340249
+Duplicate rows removed,3702
+Rows after deduplication,336547
+UTC rows in raw dataset,102224
+Test orders removed,900
+Refund records separated,10005
+Delivered orders before refund merge,316981
+Final delivered orders,316981
