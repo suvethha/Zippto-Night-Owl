@@ -1,0 +1,75 @@
+ current_database 
+------------------
+ zippto_analysis
+(1 row)
+
+         table_name          
+-----------------------------
+ clean_cost_rider_by_hour
+ clean_customers
+ clean_experiment_assignment
+ clean_orders
+ clean_refunds
+ clean_riders
+ clean_stores
+ cleaning_summary
+ customers
+ data_quality_report
+ experiment_assignment
+ missing_value_report
+ raw_orders
+ refunds_by_order
+ rider_cost_by_hour
+ riders
+ stores
+(17 rows)
+
+ total_orders 
+--------------
+       316981
+(1 row)
+
+ total_customers 
+-----------------
+           42000
+(1 row)
+
+ total_stores 
+--------------
+           28
+(1 row)
+
+ total_riders 
+--------------
+          240
+(1 row)
+
+ total_assignments 
+-------------------
+             42000
+(1 row)
+
+ total_cost_records 
+--------------------
+                 24
+(1 row)
+
+ total_refunds 
+---------------
+         10005
+(1 row)
+
+ order_id | customer_id | store_id | rider_id |   city    |      created_at      | source_system |  status   |  gmv   | discount | delivery_fee | promo_code | promised_minutes | delivered_minutes | is_test |   created_at_ist    | refund_amount | order_date | order_hour | hour_band | net_gmv | since_launch 
+----------+-------------+----------+----------+-----------+----------------------+---------------+-----------+--------+----------+--------------+------------+------------------+-------------------+---------+---------------------+---------------+------------+------------+-----------+---------+--------------
+ O0070731 | C035633     | SGUR06   | RGUR039  | Gurugram  | 2026-08-24T13:17:47Z | legacy_pos    | DELIVERED | 675.72 |        0 |           15 |            |               10 |                13 | f       | 2026-08-24 18:47:47 |             0 | 2026-08-24 |         18 | Day       |  675.72 | f
+ O0281663 | C000552     | SMUM04   | RMUM037  | Mumbai    | 2026-11-10 18:02:19  | app           | DELIVERED | 491.49 |        0 |           15 |            |               10 |                 9 | f       | 2026-11-10 18:02:19 |             0 | 2026-11-10 |         18 | Day       |  491.49 | t
+ O0129039 | C001505     | SBEN04   | RBEN045  | Bengaluru | 2026-09-22 07:25:16  | app           | DELIVERED | 953.03 |        0 |           15 |            |               10 |                10 | f       | 2026-09-22 07:25:16 |             0 | 2026-09-22 |          7 | Day       |  953.03 | f
+ O0012332 | C028320     | SBEN02   | RBEN015  | Bengaluru | 2026-08-04 12:01:43  | app           | DELIVERED | 881.92 |        0 |           15 |            |               10 |                 9 | f       | 2026-08-04 12:01:43 |             0 | 2026-08-04 |         12 | Day       |  881.92 | f
+ O0007271 | C016718     | SBEN04   | RBEN038  | Bengaluru | 2026-08-09 14:55:58  | app           | DELIVERED | 668.43 |        0 |           15 |            |               10 |                 7 | f       | 2026-08-09 14:55:58 |             0 | 2026-08-09 |         14 | Day       |  668.43 | f
+ O0130466 | C004565     | SBEN00   | RBEN049  | Bengaluru | 2026-09-22 22:56:50  | app           | DELIVERED | 879.42 |        0 |           15 |            |               10 |                 6 | f       | 2026-09-22 22:56:50 |             0 | 2026-09-22 |         22 | Day       |  879.42 | f
+ O0023270 | C011141     | SGUR06   | RGUR013  | Gurugram  | 2026-08-16 10:54:20  | app           | DELIVERED | 472.86 |        0 |           15 |            |               10 |                13 | f       | 2026-08-16 10:54:20 |             0 | 2026-08-16 |         10 | Day       |  472.86 | f
+ O0097905 | C013495     | SBEN03   | RBEN018  | Bengaluru | 2026-09-11 17:21:18  | app           | DELIVERED | 311.05 |        0 |           15 |            |               10 |                 8 | f       | 2026-09-11 17:21:18 |             0 | 2026-09-11 |         17 | Day       |  311.05 | f
+ O0212671 | C020585     | SMUM01   | RMUM035  | Mumbai    | 2026-10-16 00:02:27  | app           | DELIVERED |  314.7 |        0 |           25 |            |               15 |                15 | f       | 2026-10-16 00:02:27 |             0 | 2026-10-16 |          0 | Night     |   314.7 | t
+ O0147998 | C002489     | SBEN02   | RBEN051  | Bengaluru | 2026-09-29 10:51:53  | app           | DELIVERED | 252.98 |        0 |           15 |            |               10 |                 8 | f       | 2026-09-29 10:51:53 |             0 | 2026-09-29 |         10 | Day       |  252.98 | t
+(10 rows)
+

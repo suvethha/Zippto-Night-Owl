@@ -1,0 +1,83 @@
+=================================================================
+ZIPPTO NIGHT OWL - DATA CLEANING
+=================================================================
+
+1. CLEANING ORDERS
+--------------------------------------------------
+Raw orders: 340249
+Duplicate rows removed: 3702
+Raw UTC timestamp rows: 102224
+Test orders removed: 900
+Refund records: 10005
+Delivered orders: 316981
+
+2. CLEANING CUSTOMERS
+--------------------------------------------------
+Customer records: 42000
+Duplicates removed: 0
+
+3. CLEANING STORES
+--------------------------------------------------
+Store records: 28
+Duplicates removed: 0
+
+4. CLEANING RIDERS
+--------------------------------------------------
+Rider records: 240
+Duplicates removed: 0
+
+5. CLEANING EXPERIMENT ASSIGNMENT
+--------------------------------------------------
+Experiment records: 42000
+Duplicates removed: 0
+experiment_group
+free_delivery    21098
+control          20902
+Name: count, dtype: Int64
+
+6. CLEANING RIDER COST
+--------------------------------------------------
+Rider cost records: 24
+Duplicates removed: 0
+
+7. LOADING COST SHEET
+--------------------------------------------------
+{
+    "gross_margin_on_goods": 0.22,
+    "packaging_cost_per_order": 7.0,
+    "night_store_cost_per_store_per_night_inr": 2300.0,
+    "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+}
+
+8. RELATIONSHIP VALIDATION
+--------------------------------------------------
+Orders with unmatched Customer IDs: 0
+Orders with unmatched Store IDs: 0
+Orders with unmatched Rider IDs: 0
+
+=================================================================
+FINAL DATA CLEANING SUMMARY
+=================================================================
+Raw orders: 340249
+Duplicate order rows removed: 3702
+Raw UTC rows: 102224
+Test orders removed: 900
+Refund records: 10005
+Final delivered orders: 316981
+
+City distribution:
+city
+Bengaluru    107135
+Mumbai        97030
+Gurugram      56772
+Hyderabad     56044
+Name: count, dtype: int64
+
+Night vs Day:
+hour_band
+Day      287638
+Night     29343
+Name: count, dtype: int64
+
+All cleaned files saved in output folder.
+=================================================================

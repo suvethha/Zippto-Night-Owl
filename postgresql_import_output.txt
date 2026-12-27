@@ -1,0 +1,60 @@
+
+Importing: cleaning_summary.csv
+Table: cleaning_summary
+Rows imported: 8
+
+Importing: clean_cost_rider_by_hour.csv
+Table: clean_cost_rider_by_hour
+Rows imported: 24
+
+Importing: clean_customers.csv
+Table: clean_customers
+Rows imported: 42000
+
+Importing: clean_experiment_assignment.csv
+Table: clean_experiment_assignment
+Rows imported: 42000
+
+Importing: clean_orders.csv
+Table: clean_orders
+Rows imported: 316981
+
+Importing: clean_refunds.csv
+Table: clean_refunds
+Rows imported: 10005
+
+Importing: clean_riders.csv
+Table: clean_riders
+Rows imported: 240
+
+Importing: clean_stores.csv
+Table: clean_stores
+Rows imported: 28
+
+Importing: data_quality_report.csv
+Table: data_quality_report
+Rows imported: 9
+
+Importing: missing_value_report.csv
+Table: missing_value_report
+Rows imported: 28
+
+Importing: refunds_by_order.csv
+Table: refunds_by_order
+Rows imported: 10005
+
+========== IMPORT SUMMARY ==========
+cleaning_summary: 8 rows
+clean_cost_rider_by_hour: 24 rows
+clean_customers: 42000 rows
+clean_experiment_assignment: 42000 rows
+clean_orders: 316981 rows
+clean_refunds: 10005 rows
+clean_riders: 240 rows
+clean_stores: 28 rows
+data_quality_report: 9 rows
+missing_value_report: 28 rows
+refunds_by_order: 10005 rows
+Raw orders imported: 340249
+
+All CSV imports completed!

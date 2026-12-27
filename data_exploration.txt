@@ -1,0 +1,655 @@
+======================================================================
+             ZIPPTO NIGHT OWL - DATA EXPLORATION
+======================================================================
+
+1. DATASET OVERVIEW
+----------------------------------------------------------------------
+
+Orders
+Rows: 340249
+Columns: 15
+Column Names:
+['order_id', 'customer_id', 'store_id', 'rider_id', 'city', 'created_at', 'source_system', 'status', 'gmv', 'discount', 'delivery_fee', 'promo_code', 'promised_minutes', 'delivered_minutes', 'is_test']
+
+Customers
+Rows: 42000
+Columns: 3
+Column Names:
+['customer_id', 'city', 'signup_date']
+
+Stores
+Rows: 28
+Columns: 3
+Column Names:
+['store_id', 'city', 'night_enabled']
+
+Riders
+Rows: 240
+Columns: 2
+Column Names:
+['rider_id', 'city']
+
+Experiment Assignment
+Rows: 42000
+Columns: 3
+Column Names:
+['customer_id', 'experiment_group', 'assigned_at']
+
+Rider Cost by Hour
+Rows: 24
+Columns: 2
+Column Names:
+['hour', 'rider_cost_per_order']
+
+2. DATA TYPES AND INFORMATION
+----------------------------------------------------------------------
+
+ORDERS
+<class 'pandas.DataFrame'>
+RangeIndex: 340249 entries, 0 to 340248
+Data columns (total 15 columns):
+ #   Column             Non-Null Count   Dtype  
+---  ------             --------------   -----  
+ 0   order_id           340249 non-null  str    
+ 1   customer_id        340249 non-null  str    
+ 2   store_id           340249 non-null  str    
+ 3   rider_id           340249 non-null  str    
+ 4   city               340249 non-null  str    
+ 5   created_at         340249 non-null  str    
+ 6   source_system      340249 non-null  str    
+ 7   status             340249 non-null  str    
+ 8   gmv                340249 non-null  float64
+ 9   discount           340249 non-null  float64
+ 10  delivery_fee       340249 non-null  float64
+ 11  promo_code         59350 non-null   str    
+ 12  promised_minutes   340249 non-null  int64  
+ 13  delivered_minutes  321328 non-null  float64
+ 14  is_test            340249 non-null  bool   
+dtypes: bool(1), float64(4), int64(1), str(9)
+memory usage: 36.7 MB
+None
+
+CUSTOMERS
+<class 'pandas.DataFrame'>
+RangeIndex: 42000 entries, 0 to 41999
+Data columns (total 3 columns):
+ #   Column       Non-Null Count  Dtype
+---  ------       --------------  -----
+ 0   customer_id  42000 non-null  str  
+ 1   city         42000 non-null  str  
+ 2   signup_date  42000 non-null  str  
+dtypes: str(3)
+memory usage: 984.5 KB
+None
+
+STORES
+<class 'pandas.DataFrame'>
+RangeIndex: 28 entries, 0 to 27
+Data columns (total 3 columns):
+ #   Column         Non-Null Count  Dtype
+---  ------         --------------  -----
+ 0   store_id       28 non-null     str  
+ 1   city           28 non-null     str  
+ 2   night_enabled  28 non-null     bool 
+dtypes: bool(1), str(2)
+memory usage: 608.0 bytes
+None
+
+RIDERS
+<class 'pandas.DataFrame'>
+RangeIndex: 240 entries, 0 to 239
+Data columns (total 2 columns):
+ #   Column    Non-Null Count  Dtype
+---  ------    --------------  -----
+ 0   rider_id  240 non-null    str  
+ 1   city      240 non-null    str  
+dtypes: str(2)
+memory usage: 3.9 KB
+None
+
+EXPERIMENT ASSIGNMENT
+<class 'pandas.DataFrame'>
+RangeIndex: 42000 entries, 0 to 41999
+Data columns (total 3 columns):
+ #   Column            Non-Null Count  Dtype
+---  ------            --------------  -----
+ 0   customer_id       42000 non-null  str  
+ 1   experiment_group  42000 non-null  str  
+ 2   assigned_at       42000 non-null  str  
+dtypes: str(3)
+memory usage: 984.5 KB
+None
+
+RIDER COST BY HOUR
+<class 'pandas.DataFrame'>
+RangeIndex: 24 entries, 0 to 23
+Data columns (total 2 columns):
+ #   Column                Non-Null Count  Dtype  
+---  ------                --------------  -----  
+ 0   hour                  24 non-null     int64  
+ 1   rider_cost_per_order  24 non-null     float64
+dtypes: float64(1), int64(1)
+memory usage: 516.0 bytes
+None
+
+3. MISSING VALUE ANALYSIS
+----------------------------------------------------------------------
+Dataset            Column  Missing_Count  Missing_Percentage
+ Orders        promo_code         280899               82.56
+ Orders delivered_minutes          18921                5.56
+
+4. DUPLICATE ANALYSIS
+----------------------------------------------------------------------
+
+Orders
+Completely duplicated rows: 1133
+Repeated order_id: 3702
+Repeated customer_id: 299846
+Repeated store_id: 340221
+Repeated rider_id: 340009
+
+Customers
+Completely duplicated rows: 0
+Repeated customer_id: 0
+
+Stores
+Completely duplicated rows: 0
+Repeated store_id: 0
+
+Riders
+Completely duplicated rows: 0
+Repeated rider_id: 0
+
+Experiment Assignment
+Completely duplicated rows: 0
+Repeated customer_id: 0
+
+Rider Cost by Hour
+Completely duplicated rows: 0
+Repeated hour: 0
+
+5. CATEGORICAL VALUE ANALYSIS
+----------------------------------------------------------------------
+
+ORDERS
+
+Column: order_id
+Unique values: 336547
+order_id
+O0043043    2
+O0209206    2
+O0120949    2
+O0284371    2
+O0325616    2
+O0232023    2
+O0120907    2
+O0319942    2
+O0078739    2
+O0243485    2
+O0121245    2
+O0041291    2
+O0115384    2
+O0280317    2
+O0025969    2
+O0297312    2
+O0298180    2
+O0054839    2
+O0032111    2
+O0247803    2
+Name: count, dtype: int64
+
+Column: customer_id
+Unique values: 40403
+customer_id
+C_TEST_QA    917
+C016475       56
+C004621       52
+C016391       51
+C026655       49
+C032112       48
+C033832       46
+C039190       45
+C004263       45
+C010800       44
+C020821       44
+C015457       43
+C002442       42
+C011441       42
+C024179       42
+C006676       42
+C013230       42
+C012761       42
+C030316       41
+C037496       41
+Name: count, dtype: int64
+
+Column: store_id
+Unique values: 28
+store_id
+SBEN01    17733
+SBEN00    17615
+SBEN03    17615
+SBEN02    17577
+SMUM01    16149
+SMUM02    16039
+SMUM03    15909
+SMUM00    15899
+SBEN06    14867
+SBEN04    14811
+SBEN05    14785
+SMUM06    13562
+SMUM04    13293
+SMUM05    13252
+SGUR02     9379
+SHYD01     9330
+SGUR01     9298
+SHYD02     9275
+SGUR00     9273
+SHYD03     9252
+Name: count, dtype: int64
+
+Column: rider_id
+Unique values: 240
+rider_id
+RBEN028    2024
+RBEN026    1987
+RBEN008    1985
+RBEN039    1978
+RBEN043    1973
+RBEN035    1972
+RBEN027    1971
+RBEN002    1969
+RBEN013    1968
+RBEN029    1959
+RBEN046    1958
+RBEN014    1956
+RBEN031    1953
+RBEN017    1952
+RBEN051    1950
+RBEN007    1950
+RBEN054    1947
+RBEN023    1942
+RBEN010    1939
+RBEN005    1937
+Name: count, dtype: int64
+
+Column: city
+Unique values: 13
+city
+Bengaluru     80300
+Mumbai        72839
+Gurugram      42640
+Hyderabad     42111
+Bombay        15687
+mumbai        15577
+bengaluru     11624
+Bangalore     11578
+BLR           11501
+Gurgaon        9228
+gurugram       9088
+hyderabad      9041
+Hyd            9035
+Name: count, dtype: int64
+
+Column: created_at
+Unique values: 333070
+created_at
+2026-08-23 21:23:35     4
+2026-10-13 00:50:14     4
+2026-08-03 22:29:14     3
+2026-10-28T16:17:42Z    3
+2026-09-07 10:28:40     3
+2026-10-24 20:04:56     3
+2026-09-29 19:05:04     3
+2026-11-13 20:34:11     3
+2026-10-05 23:49:05     3
+2026-08-03 13:36:26     3
+2026-10-30 14:09:27     3
+2026-09-30 17:59:55     3
+2026-11-17 00:59:02     3
+2026-10-09 02:23:33     3
+2026-08-31 15:53:14     3
+2026-09-22 16:08:26     3
+2026-09-24 09:33:07     3
+2026-09-23 22:04:59     3
+2026-11-01 00:20:55     3
+2026-11-12 02:31:52     3
+Name: count, dtype: int64
+
+Column: source_system
+Unique values: 2
+source_system
+app           238025
+legacy_pos    102224
+Name: count, dtype: int64
+
+Column: status
+Unique values: 3
+status
+DELIVERED    321328
+REFUNDED      10128
+CANCELLED      8793
+Name: count, dtype: int64
+
+Column: promo_code
+Unique values: 2
+promo_code
+NaN        280899
+SAVE15      53726
+NIGHT15      5624
+Name: count, dtype: int64
+
+CUSTOMERS
+
+Column: customer_id
+Unique values: 42000
+customer_id
+C000000    1
+C000001    1
+C000002    1
+C000003    1
+C000004    1
+C000005    1
+C000006    1
+C000007    1
+C000008    1
+C000009    1
+C000010    1
+C000011    1
+C000012    1
+C000013    1
+C000014    1
+C000015    1
+C000016    1
+C000017    1
+C000018    1
+C000019    1
+Name: count, dtype: int64
+
+Column: city
+Unique values: 4
+city
+Bengaluru    14374
+Mumbai       12641
+Gurugram      7527
+Hyderabad     7458
+Name: count, dtype: int64
+
+Column: signup_date
+Unique values: 400
+signup_date
+2025-11-11    132
+2026-07-28    132
+2025-10-26    131
+2026-07-25    129
+2026-07-03    129
+2026-07-23    128
+2025-12-13    127
+2026-06-05    127
+2026-05-06    125
+2026-05-25    125
+2025-11-05    125
+2026-05-03    124
+2026-05-04    124
+2026-03-15    123
+2025-07-02    123
+2026-03-30    123
+2025-09-20    123
+2026-05-07    123
+2025-07-26    122
+2026-04-09    122
+Name: count, dtype: int64
+
+STORES
+
+Column: store_id
+Unique values: 28
+store_id
+SBEN00    1
+SBEN01    1
+SBEN02    1
+SBEN03    1
+SBEN04    1
+SBEN05    1
+SBEN06    1
+SMUM00    1
+SMUM01    1
+SMUM02    1
+SMUM03    1
+SMUM04    1
+SMUM05    1
+SMUM06    1
+SGUR00    1
+SGUR01    1
+SGUR02    1
+SGUR03    1
+SGUR04    1
+SGUR05    1
+Name: count, dtype: int64
+
+Column: city
+Unique values: 4
+city
+Bengaluru    7
+Mumbai       7
+Gurugram     7
+Hyderabad    7
+Name: count, dtype: int64
+
+RIDERS
+
+Column: rider_id
+Unique values: 240
+rider_id
+RBEN000    1
+RBEN001    1
+RBEN002    1
+RBEN003    1
+RBEN004    1
+RBEN005    1
+RBEN006    1
+RBEN007    1
+RBEN008    1
+RBEN009    1
+RBEN010    1
+RBEN011    1
+RBEN012    1
+RBEN013    1
+RBEN014    1
+RBEN015    1
+RBEN016    1
+RBEN017    1
+RBEN018    1
+RBEN019    1
+Name: count, dtype: int64
+
+Column: city
+Unique values: 4
+city
+Bengaluru    60
+Mumbai       60
+Gurugram     60
+Hyderabad    60
+Name: count, dtype: int64
+
+EXPERIMENT ASSIGNMENT
+
+Column: customer_id
+Unique values: 42000
+customer_id
+C000000    1
+C000001    1
+C000002    1
+C000003    1
+C000004    1
+C000005    1
+C000006    1
+C000007    1
+C000008    1
+C000009    1
+C000010    1
+C000011    1
+C000012    1
+C000013    1
+C000014    1
+C000015    1
+C000016    1
+C000017    1
+C000018    1
+C000019    1
+Name: count, dtype: int64
+
+Column: experiment_group
+Unique values: 2
+experiment_group
+free_delivery    21098
+control          20902
+Name: count, dtype: int64
+
+Column: assigned_at
+Unique values: 1
+assigned_at
+2026-09-28    42000
+Name: count, dtype: int64
+
+RIDER COST BY HOUR
+
+6. NUMERICAL ANALYSIS
+----------------------------------------------------------------------
+
+ORDERS
+                      count        mean         std      min     25%     50%     75%     max
+gmv                340249.0  538.103122  311.455692 -3166.67  362.63  501.25  685.78  4088.4
+discount           340249.0   11.347060   25.337552     0.00    0.00    0.00    0.00    75.0
+delivery_fee       340249.0   14.239733    4.622034     0.00   15.00   15.00   15.00    25.0
+promised_minutes   340249.0   10.476048    1.467524    10.00   10.00   10.00   10.00    15.0
+delivered_minutes  321328.0    9.436034    3.446912     4.00    7.00    9.00   12.00    27.0
+
+CUSTOMERS
+
+STORES
+
+RIDERS
+
+EXPERIMENT ASSIGNMENT
+
+RIDER COST BY HOUR
+                      count       mean       std   min    25%   50%    75%   max
+hour                   24.0  11.500000  7.071068   0.0   5.75  11.5  17.25  23.0
+rider_cost_per_order   24.0  39.333333  9.034555  34.0  34.00  34.0  42.00  58.0
+
+7. ORDER STATUS ANALYSIS
+----------------------------------------------------------------------
+status
+DELIVERED    321328
+REFUNDED      10128
+CANCELLED      8793
+Name: count, dtype: int64
+
+8. CITY ANALYSIS
+----------------------------------------------------------------------
+
+Orders
+city
+Bengaluru     80300
+Mumbai        72839
+Gurugram      42640
+Hyderabad     42111
+Bombay        15687
+mumbai        15577
+bengaluru     11624
+Bangalore     11578
+BLR           11501
+Gurgaon        9228
+gurugram       9088
+hyderabad      9041
+Hyd            9035
+Name: count, dtype: int64
+
+Customers
+city
+Bengaluru    14374
+Mumbai       12641
+Gurugram      7527
+Hyderabad     7458
+Name: count, dtype: int64
+
+Stores
+city
+Bengaluru    7
+Mumbai       7
+Gurugram     7
+Hyderabad    7
+Name: count, dtype: int64
+
+Riders
+city
+Bengaluru    60
+Mumbai       60
+Gurugram     60
+Hyderabad    60
+Name: count, dtype: int64
+
+9. TIMESTAMP ANALYSIS
+----------------------------------------------------------------------
+
+10. SOURCE SYSTEM ANALYSIS
+----------------------------------------------------------------------
+source_system
+app           238025
+legacy_pos    102224
+Name: count, dtype: int64
+
+11. EXPERIMENT GROUP ANALYSIS
+----------------------------------------------------------------------
+experiment_group
+free_delivery    21098
+control          20902
+Name: count, dtype: int64
+
+12. COST SHEET ANALYSIS
+----------------------------------------------------------------------
+gross_margin_on_goods: 0.22
+packaging_cost_per_order: 7.0
+night_store_cost_per_store_per_night_inr: 2300.0
+notes: Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders.
+
+13. DATA RELATIONSHIP ANALYSIS
+----------------------------------------------------------------------
+
+Orders to Customers
+Unique IDs in left table: 40403
+Unique IDs in right table: 42000
+Unmatched IDs: 1
+
+Orders to Stores
+Unique IDs in left table: 28
+Unique IDs in right table: 28
+Unmatched IDs: 0
+
+Orders to Riders
+Unique IDs in left table: 240
+Unique IDs in right table: 240
+Unmatched IDs: 0
+
+Customers to Experiment
+Unique IDs in left table: 42000
+Unique IDs in right table: 42000
+Unmatched IDs: 0
+
+======================================================================
+                  FINAL DATASET SUMMARY
+======================================================================
+Orders: 340249 rows, 15 columns
+Customers: 42000 rows, 3 columns
+Stores: 28 rows, 3 columns
+Riders: 240 rows, 2 columns
+Experiment Assignment: 42000 rows, 3 columns
+Rider Cost by Hour: 24 rows, 2 columns
+
+Cost sheet loaded successfully.
+
+DATA EXPLORATION COMPLETED!
+======================================================================
+
+Missing value report saved successfully.
